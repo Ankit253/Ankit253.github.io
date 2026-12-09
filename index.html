@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ankit Yadav · Senior Software Engineer</title>
-  <meta name="description" content="Ankit Yadav, Senior Software Engineer in Bengaluru and IIT Mandi alumnus. I build hardware simulators and firmware tooling for storage systems, and I'm open to new software engineering roles.">
+  <title>Ankit Yadav · Senior Software Engineer (Embedded)</title>
+  <meta name="description" content="Ankit Yadav, Senior Software Engineer in Bengaluru and IIT Mandi alumnus. Embedded software engineer building NAND/HDD simulators and firmware bring-up on emulated ARM cores. Open to new software engineering roles.">
   <meta name="author" content="Ankit Yadav">
   <meta property="og:title" content="Ankit Yadav · Senior Software Engineer">
   <meta property="og:description" content="Senior Software Engineer building simulators that let storage firmware ship before the hardware does. Open to new roles.">
@@ -148,11 +148,11 @@
     /* contact */
     .contact{text-align:left}
     .contact h2{font-size:clamp(44px,7vw,84px);max-width:900px}
-    .contact-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;margin-top:48px}
-    .c-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s;word-break:break-word}
+    .contact-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:16px;margin-top:48px}
+    .c-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;overflow:hidden;transition:border-color .2s,transform .2s;word-break:break-word}
     .c-card:hover{border-color:var(--accent);transform:translateY(-2px)}
     .c-card small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-    .c-card span{font-size:15px}
+    .c-card span{font-size:15px;white-space:nowrap}
     footer{border-top:1px solid var(--line);padding:32px 0;color:var(--dim);font-size:14px}
     footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
@@ -171,6 +171,7 @@
       .indent{margin-left:0}
       .about-body,.two{grid-template-columns:1fr}
       .contact-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid .c-card:first-child{grid-column:1/-1}
     }
     @media (max-width:760px){
       .menu-btn{display:block}
@@ -209,14 +210,14 @@
     <div class="wrap" style="width:100%">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Senior Software Engineer · Bengaluru</div>
+          <div class="eyebrow">Senior Software Engineer · Embedded &amp; Simulation · Bengaluru</div>
           <h1>Ankit Yadav.<br><em>Building for scale.</em></h1>
-          <p class="lede">I build <strong>software models of storage hardware</strong>: HDD and NAND simulators that let firmware teams develop and test without physical drives. Over 3+ years at WD I've owned these systems end to end, from C# and C++ hardware models to firmware bring-up and global rollout.</p>
+          <p class="lede">I'm an <strong>embedded software engineer</strong> who builds simulators for storage hardware. At WD I model NAND and HDD controllers and bring up real firmware on emulated ARM Cortex-R cores, so firmware teams can develop and test before physical drives or FPGA prototypes are available.</p>
           <p class="open"><span>Open to work</span>New software engineering roles and interesting problems in any domain.</p>
           <div class="cta">
             <a class="btn primary" href="#experience">See my work &rarr;</a>
             <a class="btn" href="mailto:yadavankit.ay253@gmail.com">Get in touch</a>
-            <a class="btn" href="https://www.linkedin.com/in/ankityadav253/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="assests/Ankit_Yadav_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
           </div>
         </div>
         <div class="portrait">
@@ -229,7 +230,7 @@
         <div class="stat"><div class="n">3<span>+</span></div><p>years of professional software engineering</p></div>
         <div class="stat"><div class="n">8<span>+</span></div><p>invention disclosures filed</p></div>
         <div class="stat"><div class="n">90<span>%</span></div><p>lower hardware-dependency cost for firmware teams</p></div>
-        <div class="stat"><div class="n">8<span> mo</span></div><p>to deliver a full NAND die model from scratch</p></div>
+        <div class="stat"><div class="n">2</div><p>engineers mentored and onboarded</p></div>
       </div>
     </div>
   </div>
@@ -243,16 +244,16 @@
       </div>
       <div class="about-body indent reveal">
         <div>
-          <p>I'm a <strong>Senior Software Engineer</strong> in Bengaluru. At WD I design and build functional models of HDD and NAND storage SoCs, covering registers, DMA paths, SAS host interfaces and boot flows, accurate enough that production firmware runs on them unchanged. That work cut hardware-dependency costs by about 90% and has produced 8+ invention disclosures.</p>
-          <p>I like taking a messy, ambiguous problem and turning it into a clear system that can be tested, measured and improved, and I work in short loops: try it, learn from it, iterate fast. Before WD I led product at an early-stage startup and built ML-backed APIs, so I'm comfortable well beyond embedded work.</p>
+          <p>I'm a <strong>Senior Software Engineer</strong> in Bengaluru. At WD I build the Renode-based simulator our firmware teams use in place of real hardware: functional models of NAND dies, SAS host interfaces and DMA paths, and the full boot chain from ROM to Loader, accurate enough that production firmware runs on them unchanged. The work has cut hardware-dependency costs by about 90% and led to 8+ invention disclosures.</p>
+          <p>I like taking a messy, ambiguous problem and turning it into a clear system that can be tested, measured and improved, and I work in short loops: try it, learn from it, iterate fast. Before WD I was technical lead at an early-stage startup and built ML-backed APIs, so I'm comfortable well beyond embedded work.</p>
           <p><strong>I'm open to new software engineering roles</strong>, whether in systems, backend, developer tooling, AI/ML or something new I can learn.</p>
           <p>Leading festival teams at <strong>IIT Mandi</strong> taught me how much more a group can build together than any one person can. I still care about that: mentoring, running workshops and helping the people around me grow.</p>
         </div>
         <div class="facts">
-          <div><span>Role</span><b>Senior Software Engineer</b></div>
+          <div><span>Role</span><b>Senior Software Engineer<br>(Embedded)</b></div>
           <div><span>Company</span><b>WD</b></div>
           <div><span>Based in</span><b>Bengaluru, India</b></div>
-          <div><span>Education</span><b>B.Tech, Electrical Engg.<br>IIT Mandi · 2019–23</b></div>
+          <div><span>Education</span><b>B.Tech EE, Minor in CS<br>IIT Mandi · 2019–23</b></div>
           <div><span>Focus</span><b>Simulation, firmware &amp;<br>storage systems</b></div>
           <div><span>Open to</span><b>Software engineering roles</b></div>
         </div>
@@ -275,14 +276,13 @@
             <h3>Senior Software Engineer · <span class="org">WD</span></h3>
             <div class="loc">Simulation Development · Bengaluru</div>
             <ul>
-              <li>Own the design and development of complex features in a Renode-based HDD simulator, working with cross-functional teams to make it more accurate, reliable and widely adopted.</li>
-              <li>Lead firmware bring-up on the simulator and its release rollout to WD engineering teams worldwide, so firmware gets tested earlier with less dependence on physical drives and FPGA prototypes.</li>
-              <li>Scaling NAND software models to support multiple vendors, so the models stay upgradable as vendor specifications evolve.</li>
-              <li>Mentored and onboarded two engineers; contribute to design and code reviews across the team.</li>
-              <li>Ran GenAI adoption workshops and contributed to internal tool launches to speed up engineering workflows.</li>
-              <li>Filed further invention disclosures, taking my total at WD past eight.</li>
+              <li>Led boot-from-NAND bring-up on emulated ARM Cortex-R cores across the whole chain (ROM, Booter, NAND subsystem firmware and Loader), debugging with GHS MULTI, and built the golden NAND image that serves as the CI regression baseline.</li>
+              <li>Designed configurable NAND support: a single simulator build picks its die configuration from a JSON file at launch, so firmware, CI and NAND teams can test different NAND variants without code changes.</li>
+              <li>Released the simulator to firmware engineering teams worldwide, moving firmware testing earlier and reducing reliance on physical drives and FPGA prototypes.</li>
+              <li>Filed 8+ invention disclosures spanning storage firmware pipelines, data compression and HDD actuator design.</li>
+              <li>Mentored two engineers and ran design and code reviews; use AI coding agents for codebase exploration, debugging and test generation to ship features faster.</li>
             </ul>
-            <div class="chips"><span class="chip">Renode</span><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">C/C++</span><span class="chip">ARM Cortex-R</span><span class="chip">Robot Framework</span><span class="chip">Docker</span><span class="chip">Linux</span></div>
+            <div class="chips"><span class="chip">Renode</span><span class="chip">ARM Cortex-R</span><span class="chip">GHS MULTI</span><span class="chip">C#</span><span class="chip">C/C++</span><span class="chip">Make</span><span class="chip">Docker Compose</span><span class="chip">CI/CD</span></div>
           </div>
         </article>
 
@@ -292,35 +292,34 @@
             <h3>Software Engineer · <span class="org">WD</span></h3>
             <div class="loc">Simulation Development · Bengaluru</div>
             <ul>
-              <li>Designed and built software models that reproduce the behaviour of HDD and NAND storage SoCs, cutting hardware-dependency costs by about 90% and making firmware development faster and cheaper.</li>
-              <li>Owned the NAND die model end to end, from low-level design to validation, delivered in 8 months: SLC/TLC program, read and erase on single and multiple planes, set/get features, multi-die packages, bad blocks and power-loss behaviour.</li>
-              <li>Modelled SAS host-interface blocks (operation control, automatic response generation, output frame buffer, command list manager) along with the DMA data path.</li>
-              <li>Filed 5 invention disclosures covering firmware optimisation, hardware design and data-storage algorithms.</li>
+              <li>Owned the NAND die model end to end, from low-level design through validation: SLC/TLC program, read and erase on single and multiple planes, set/get features, multi-die packages, bad blocks and power-loss behaviour during program and erase.</li>
+              <li>Designed the team's first persistent storage for simulation models: per-die backing files of up to 64 GB with block metadata, serialised into Renode snapshots so a whole system checkpoints to a single file.</li>
+              <li>Modelled SAS host-interface blocks (operation control, automatic response generation, output frame buffer, command list manager) and the DMA data path.</li>
+              <li>Introduced the Stateless state-machine library, which the team adopted, and built a clock-source proof of concept that fixed colliding parallel state machines and unblocked host-interface modelling.</li>
             </ul>
-            <div class="chips"><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">NAND Flash</span><span class="chip">SAS/SCSI</span><span class="chip">DMA</span><span class="chip">NUnit</span><span class="chip">Git</span></div>
+            <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">NAND Flash</span><span class="chip">SAS/SCSI</span><span class="chip">DMA</span><span class="chip">Stateless</span><span class="chip">NUnit</span><span class="chip">Robot Framework</span></div>
           </div>
         </article>
 
         <article class="job reveal">
-          <div class="when">Jun 2023 — Sep 2023</div>
+          <div class="when">Jun 2023 — Oct 2023</div>
           <div>
-            <h3>Founding Partner &amp; Technical Lead · <span class="org">Tecnod8.AI</span></h3>
-            <div class="loc">Himachal Pradesh, India</div>
+            <h3>Technical Lead · <span class="org">Tecnod8.AI</span></h3>
+            <div class="loc">Mandi, Himachal Pradesh</div>
             <ul>
-              <li>Led product development for an early-stage stealth startup, architecting a metaverse platform with end-to-end UX planning.</li>
-              <li>Worked directly with the founders to ship a resource-efficient product on a tight deadline.</li>
+              <li>Led architecture, user flows and development priorities for an early-stage metaverse platform, working directly with the founder.</li>
             </ul>
-            <div class="chips"><span class="chip">Product</span><span class="chip">Figma</span><span class="chip">UX</span><span class="chip">LLMs</span><span class="chip">JavaScript</span></div>
+            <div class="chips"><span class="chip">Architecture</span><span class="chip">Product</span><span class="chip">UX</span><span class="chip">Figma</span></div>
           </div>
         </article>
 
         <article class="job reveal">
           <div class="when">Dec 2022 — Mar 2023</div>
           <div>
-            <h3>Machine Learning Intern · <span class="org">HiLo Maritime Risk Management</span></h3>
+            <h3>ML Engineering Intern · <span class="org">HiLo Maritime Risk Management</span></h3>
             <div class="loc">London, UK · Remote</div>
             <ul>
-              <li>Built a Python Flask API backed by machine-learning models that automated work previously done by mariners, improving efficiency by 40%.</li>
+              <li>Built Python/Flask APIs backed by machine-learning models to automate maritime workflows, with automated test scripts to validate their behaviour.</li>
             </ul>
             <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Machine Learning</span></div>
           </div>
@@ -343,8 +342,8 @@
             <h3>Firmware Development Intern · <span class="org">Western Digital</span></h3>
             <div class="loc">Bengaluru</div>
             <ul>
-              <li>Shipped C++ firmware features and expanded unit tests for HDD host and media-management components.</li>
-              <li>Built a Python coverage-analysis tool that finds untested functions and helps engineers prioritise missing tests across firmware modules.</li>
+              <li>Delivered C++ firmware features and expanded unit tests for HDD host and media-management components.</li>
+              <li>Built a Python coverage-analysis tool that flags untested firmware functions and helps teams prioritise test gaps.</li>
             </ul>
             <div class="chips"><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Unit Testing</span><span class="chip">HDD Firmware</span></div>
           </div>
@@ -362,24 +361,24 @@
       </div>
       <div class="skills">
         <div class="skill reveal">
-          <h3><i>01</i>Firmware &amp; Embedded</h3>
-          <p>Bring-up, boot flows and the low-level plumbing firmware relies on.</p>
-          <div class="chips"><span class="chip">Firmware bring-up</span><span class="chip">ARM Cortex-R</span><span class="chip">Boot flow (ROM · Booter · Loader)</span><span class="chip">MMIO</span><span class="chip">DMA</span><span class="chip">State machines</span><span class="chip">GDB</span><span class="chip">GHS MULTI</span></div>
+          <h3><i>01</i>Firmware &amp; Storage</h3>
+          <p>Bring-up, boot flows and the storage internals firmware depends on.</p>
+          <div class="chips"><span class="chip">Embedded firmware</span><span class="chip">Firmware bring-up</span><span class="chip">Boot flow (ROM · Booter · Loader)</span><span class="chip">NAND Flash (SLC/TLC)</span><span class="chip">Multi-plane / multi-die</span><span class="chip">Bad-block &amp; power-loss</span><span class="chip">SAS/SCSI</span><span class="chip">DMA</span><span class="chip">MMIO</span></div>
         </div>
         <div class="skill reveal">
-          <h3><i>02</i>Simulation &amp; Storage</h3>
+          <h3><i>02</i>Simulation &amp; Modelling</h3>
           <p>Functional hardware models accurate enough to run production firmware.</p>
-          <div class="chips"><span class="chip">Renode</span><span class="chip">Functional HW modelling</span><span class="chip">NAND Flash (SLC/TLC)</span><span class="chip">Multi-plane / multi-die</span><span class="chip">Bad-block &amp; power-loss</span><span class="chip">HDD</span><span class="chip">SAS/SCSI</span><span class="chip">Snapshot / checkpointing</span><span class="chip">Pre-silicon testing</span></div>
+          <div class="chips"><span class="chip">Renode</span><span class="chip">ARM Cortex-R</span><span class="chip">Functional HW modelling</span><span class="chip">Firmware simulation &amp; emulation</span><span class="chip">Pre-hardware testing</span><span class="chip">State machines</span><span class="chip">Snapshot / checkpointing</span></div>
         </div>
         <div class="skill reveal">
           <h3><i>03</i>Languages &amp; Platforms</h3>
           <p>Day-to-day languages, frameworks and environments.</p>
-          <div class="chips"><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">C / C++</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Flask</span><span class="chip">ASP.NET Web API</span><span class="chip">Linux</span></div>
+          <div class="chips"><span class="chip">C / C++</span><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Linux</span></div>
         </div>
         <div class="skill reveal">
-          <h3><i>04</i>Testing, Tooling &amp; Delivery</h3>
+          <h3><i>04</i>Debug, Test &amp; Tools</h3>
           <p>Shipping reliably at team scale.</p>
-          <div class="chips"><span class="chip">NUnit</span><span class="chip">Robot Framework</span><span class="chip">CI/CD</span><span class="chip">Docker</span><span class="chip">Git / GitHub</span><span class="chip">Azure DevOps</span><span class="chip">Make</span><span class="chip">Agile / SAFe</span></div>
+          <div class="chips"><span class="chip">GHS MULTI</span><span class="chip">GDB</span><span class="chip">Robot Framework</span><span class="chip">NUnit</span><span class="chip">Docker</span><span class="chip">Make</span><span class="chip">CI/CD</span><span class="chip">Git / GitHub</span><span class="chip">AI coding agents</span><span class="chip">Agile / SAFe</span></div>
         </div>
       </div>
     </div>
@@ -440,15 +439,16 @@
       <div class="two">
         <div class="panel reveal">
           <h3>Leadership &amp; achievements</h3>
-          <div class="item"><b>Convener, Exodia '23 · IIT Mandi</b><span>Led a team of 160 volunteers to run the cultural fest, with 6,000+ footfall.</span></div>
-          <div class="item"><b>Convener, Rann-Neeti '22 · IIT Mandi</b><span>Organised the Himalayas' largest sports fest: 1,200+ participants from 26 colleges.</span></div>
-          <div class="item"><b>Winner, ROBONOX '20 · Robotronics Club</b><span>First place out of 200 participants.</span></div>
+          <div class="item"><b>Convener, Exodia '23 · IIT Mandi</b><span>Led 160 volunteers to plan and run the annual cultural festival end to end, with 6,000+ footfall.</span></div>
+          <div class="item"><b>Convener, Rann-Neeti '22 · IIT Mandi</b><span>Led planning and execution of the annual sports fest, hosting 1,200+ athletes from 26 colleges.</span></div>
+          <div class="item"><b>JEE Advanced 2019</b><span>All India Rank 2833.</span></div>
+          <div class="item"><b>Winner, Robonox '20 · IIT Mandi</b><span>Automated parcel-sorting prototype; first out of 200 participants.</span></div>
           <div class="item"><b>Academic Mentor · GOAL</b><span>Free education and digital literacy for tribal youth across India.</span></div>
         </div>
         <div class="panel reveal">
           <h3>Education</h3>
           <div class="edu-school">Indian Institute of Technology, Mandi</div>
-          <p class="edu-meta">B.Tech, Electrical Engineering · 2019–2023</p>
+          <p class="edu-meta">B.Tech, Electrical Engineering · Minor in Computer Science<br>July 2019 – June 2023</p>
           <div class="item" style="margin-top:18px"><b>Relevant coursework</b><span>Data Structures &amp; Algorithms, Data Science I–III, Computer Architecture, Database Systems, Distributed Processes, Control Systems, Digital Electronics.</span></div>
           <div class="item"><b>Teaching Assistant</b><span>Data Science III (IC272).</span></div>
         </div>
@@ -464,8 +464,9 @@
       <div class="contact-grid">
         <a class="c-card reveal" href="mailto:yadavankit.ay253@gmail.com"><small>Email</small><span>yadavankit.ay253@gmail.com</span></a>
         <a class="c-card reveal" href="tel:+919053437219"><small>Phone</small><span>+91 90534 37219</span></a>
-        <a class="c-card reveal" href="https://www.linkedin.com/in/ankityadav253/" target="_blank" rel="noopener"><small>LinkedIn</small><span>in/ankityadav253</span></a>
-        <a class="c-card reveal" href="https://github.com/Ankit253" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/Ankit253</span></a>
+        <a class="c-card reveal" href="https://www.linkedin.com/in/ankityadav253/" target="_blank" rel="noopener"><small>LinkedIn</small><span>ankityadav253</span></a>
+        <a class="c-card reveal" href="https://github.com/Ankit253" target="_blank" rel="noopener"><small>GitHub</small><span>@Ankit253</span></a>
+        <a class="c-card reveal" href="assests/Ankit_Yadav_Resume.pdf" target="_blank" rel="noopener"><small>Resume</small><span>Download PDF &darr;</span></a>
       </div>
     </div>
   </section>
