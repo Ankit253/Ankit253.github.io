@@ -1,469 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ankit Yadav · Senior Software Engineer</title>
+  <meta name="description" content="Ankit Yadav, Senior Software Engineer at WD (Western Digital), Bengaluru. Firmware simulation, NAND/HDD storage models and embedded systems. IIT Mandi alumnus.">
+  <meta name="author" content="Ankit Yadav">
+  <meta property="og:title" content="Ankit Yadav · Senior Software Engineer">
+  <meta property="og:description" content="Building high-fidelity simulators that let storage firmware ship before the silicon does.">
+  <meta property="og:image" content="https://ankit253.github.io/assests/images/profile.jpg">
+  <meta property="og:url" content="https://ankit253.github.io/">
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" href="assests/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e1013; --bg-2:#14171c; --card:#181c22; --line:#262b33;
+      --text:#e9e6df; --muted:#9aa0a8; --dim:#6b7280;
+      --accent:#f2b544; --accent-2:#7cc4a4;
+      --serif:"Instrument Serif", Georgia, serif;
+      --sans:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max:1120px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .mono{font-family:var(--mono)}
+    ::selection{background:var(--accent);color:#111}
 
-    <title>Ankit Yadav</title>
-    <meta content="" name="descriptison">
-    <meta content="" name="keywords">
+    /* nav */
+    header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(14,16,19,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+    header.scrolled{border-color:var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .brand{font-family:var(--mono);font-size:14px;letter-spacing:.02em}
+    .brand b{color:var(--accent);font-weight:500}
+    .nav ul{display:flex;gap:28px;list-style:none}
+    .nav ul a{font-size:14px;color:var(--muted);transition:color .2s}
+    .nav ul a:hover,.nav ul a.active{color:var(--text)}
+    .menu-btn{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+    .menu-btn span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0;transition:.3s}
 
-    <!--favicon---->
-    <link href="assests/images/favicon.png" rel="icon">
-    <link href="assests/images/favicon.png" rel="apple-touch-icon">
+    /* hero */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 60px;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(600px 400px at 85% 20%,rgba(242,181,68,.10),transparent 60%),
+      radial-gradient(500px 400px at 10% 90%,rgba(124,196,164,.07),transparent 60%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:64px;align-items:center;position:relative}
+    .eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent-2);display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(124,196,164,.18)}
+    h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,96px);line-height:.98;letter-spacing:-.01em}
+    h1 em{color:var(--accent);font-style:italic}
+    .lede{margin-top:26px;font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:560px}
+    .lede strong{color:var(--text);font-weight:500}
+    .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line);transition:all .2s}
+    .btn.primary{background:var(--accent);color:#16130b;border-color:var(--accent)}
+    .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn:not(.primary):hover{border-color:var(--muted)}
+    .portrait{position:relative;justify-self:end;width:100%;max-width:380px}
+    .portrait img{width:100%;height:auto;border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;filter:saturate(.9) contrast(1.03);border:1px solid var(--line)}
+    .portrait .tag{position:absolute;left:-28px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+    .portrait .tag small{display:block;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line);position:relative}
+    .stat{padding:24px 20px 0 0}
+    .stat .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--text)}
+    .stat .n span{color:var(--accent)}
+    .stat p{color:var(--muted);font-size:14px;margin-top:8px;max-width:200px}
 
-    <!---google font-->
-    <link
-        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
-        rel="stylesheet">
+    /* sections */
+    section{padding:110px 0;border-top:1px solid var(--line)}
+    .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:56px}
+    .sec-num{font-family:var(--mono);font-size:13px;color:var(--dim);padding-top:14px}
+    .sec-num b{color:var(--accent);font-weight:500}
+    h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,56px);line-height:1.05}
+    h2 em{font-style:italic;color:var(--muted)}
+    .indent{margin-left:260px}
 
-    <!-- Vendor CSS Files -->
-    <link href="assests/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assests/vendor/icofont/icofont.min.css" rel="stylesheet">
-    <link href="assests/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-    <link href="assests/vendor/venobox/venobox.css" rel="stylesheet">
-    <link href="assests/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    /* about */
+    .about-body{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+    .about-body p{color:var(--muted);font-size:18px;margin-bottom:20px}
+    .about-body p strong{color:var(--text);font-weight:500}
+    .facts{align-self:start;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:8px 24px}
+    .facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .facts div:last-child{border:0}
+    .facts span{color:var(--dim);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+    .facts b{font-weight:500;text-align:right}
 
-    <!--Main CSS-->
-    <link href="assests/css/style.css" rel="stylesheet">
+    /* experience */
+    .timeline{position:relative}
+    .job{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:36px 0;border-bottom:1px dashed var(--line)}
+    .job:last-child{border:0}
+    .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:6px}
+    .when .now{display:inline-block;margin-top:8px;font-size:11px;color:var(--accent-2);border:1px solid rgba(124,196,164,.4);border-radius:99px;padding:2px 10px}
+    .job h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+    .job .org{color:var(--accent);font-weight:500}
+    .job .loc{color:var(--dim);font-size:14px;margin-top:2px}
+    .job ul{list-style:none;margin-top:16px}
+    .job li{position:relative;padding-left:22px;color:var(--muted);margin-bottom:10px}
+    .job li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--accent)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+    .group-label{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 0}
+
+    /* skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:border-color .2s,transform .2s}
+    .skill:hover{border-color:#3a414c;transform:translateY(-2px)}
+    .skill h3{font-size:18px;font-weight:600;display:flex;align-items:center;gap:12px}
+    .skill h3 i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid rgba(242,181,68,.35);border-radius:6px;padding:2px 7px}
+    .skill p{color:var(--muted);font-size:15px;margin-top:8px}
+    .skill .chips{margin-top:18px}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .project{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+    .project:hover{border-color:#3a414c;transform:translateY(-3px)}
+    .project .thumb{aspect-ratio:16/9;overflow:hidden;background:#0b0c0e}
+    .project .thumb img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .5s,opacity .3s}
+    .project:hover .thumb img{transform:scale(1.04);opacity:1}
+    .project .body{padding:24px;display:flex;flex-direction:column;flex:1}
+    .project h3{font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+    .project h3 .arrow{color:var(--accent);transition:transform .2s}
+    .project:hover h3 .arrow{transform:translate(3px,-3px)}
+    .project p{color:var(--muted);font-size:15px;margin-top:8px;flex:1}
+    .more{margin-top:28px;color:var(--muted);font-size:15px}
+    .more a{color:var(--accent);border-bottom:1px solid rgba(242,181,68,.4)}
+
+    /* leadership + education */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:30px}
+    .panel h3{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+    .item{padding:14px 0;border-bottom:1px solid var(--line)}
+    .item:last-child{border:0;padding-bottom:0}
+    .item b{font-weight:600;display:block}
+    .item span{color:var(--muted);font-size:15px}
+    .edu-school{font-family:var(--serif);font-size:30px;line-height:1.15}
+    .edu-meta{color:var(--muted);margin-top:8px}
+
+    /* contact */
+    .contact{text-align:left}
+    .contact h2{font-size:clamp(44px,7vw,84px);max-width:900px}
+    .contact-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;margin-top:48px}
+    .c-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s;word-break:break-word}
+    .c-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .c-card small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+    .c-card span{font-size:15px}
+    footer{border-top:1px solid var(--line);padding:32px 0;color:var(--dim);font-size:14px}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+    /* responsive */
+    @media (max-width:960px){
+      .hero-grid{grid-template-columns:1fr;gap:48px}
+      .portrait{justify-self:start;max-width:260px}
+      .portrait .tag{left:auto;right:-16px}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .sec-head,.job{grid-template-columns:1fr;gap:10px}
+      .indent{margin-left:0}
+      .about-body,.two{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .menu-btn{display:block}
+      .nav ul{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+      .nav ul.open{max-height:420px}
+      .nav ul li a{display:block;padding:14px 24px;font-size:16px}
+      .skills,.projects{grid-template-columns:1fr}
+      section{padding:80px 0}
+      .sec-head{margin-bottom:36px}
+    }
+    @media (max-width:480px){
+      .contact-grid{grid-template-columns:1fr}
+      .stat .n{font-size:36px}
+    }
+  </style>
 </head>
-
 <body>
 
-    <!-- ======= Mobile nav toggle button ======= -->
-    <button type="button" class="mobile-nav-toggle d-xl-none"><i class="icofont-navigation-menu"></i></button>
+<header id="top">
+  <nav class="wrap nav">
+    <a href="#home" class="brand">ankit<b>.</b>yadav</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!--header-->
-    <header id="header">
-        <div class="d-flex flex-column">
-            <div class="profile">
-                <img src="assests/images/me.jpg" alt="" class="img-fluid rounded-circle">
-                <h1 class="text-light"><a href="index.html">Ankit Yadav</a></h1>
-                <div class="social-links mt-3 text-center">
-                    <a href="https://github.com/ankit253" class="github"><i class="bx bxl-github"></i></a>
-                    <a href="https://www.instagram.com/ankit.pxl/" class="instagram"><i
-                            class="bx bxl-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/ankityadav253/" class="linkedin"><i
-                            class="bx bxl-linkedin"></i></a>
-                    <a href="assests/resume.pdf" class="file"><i class="bx bx-file"></i></a>
-
-                </div>
-            </div>
-            <nav class="nav-menu">
-                <ul>
-                    <li class="active"><a href="#hero"><i class="bx bx-home"></i> <span>Home</span></a></li>
-                    <li><a href="#about"><i class="bx bx-user"></i> <span>About</span></a></li>
-                    <li><a href="#skills"><i class="bx bx-file-blank"></i> <span>Skills</span></a></li>
-                    <li><a href="#portfolio"><i class="bx bx-book-content"></i> Projects</a></li>
-                    <li><a href="#contact"><i class="bx bx-envelope"></i> Contact</a></li>
-
-                </ul>
-            </nav>
-            <!-- .nav-menu -->
-            <button type="button" class="mobile-nav-toggle d-xl-none"><i class="icofont-navigation-menu"></i></button>
+<main>
+  <!-- HERO -->
+  <div class="hero" id="home">
+    <div class="wrap" style="width:100%">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Senior Software Engineer · WD · Bengaluru</div>
+          <h1>Ankit Yadav.<br><em>Building for scale.</em></h1>
+          <p class="lede">I build <strong>high-fidelity simulators for storage hardware</strong>: virtual HDDs and NAND dies that let firmware teams write, test and ship code long before physical drives are on the bench.</p>
+          <div class="cta">
+            <a class="btn primary" href="#experience">See my work &rarr;</a>
+            <a class="btn" href="mailto:yadavankit.ay253@gmail.com">Get in touch</a>
+            <a class="btn" href="https://www.linkedin.com/in/ankityadav253/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
-    </header>
-
-    <!---End- Header-->
-
-    <!-- ======= Hero Section ======= -->
-    <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-        <div class="hero-container" data-aos="fade-in">
-            <h1>Ankit Yadav</h1>
-            <p>I'm <span class="typed" data-typed-items="a Software Developer, Learning Everyday"></span></p>
+        <div class="portrait">
+          <img src="assests/images/profile.jpg" alt="Portrait of Ankit Yadav" width="900" height="1125">
+          <div class="tag"><small>Alma mater</small>IIT Mandi · B.Tech EE</div>
         </div>
-    </section>
-    <!-- End Hero -->
-
-    <main id="main">
-
-        <!-- ======= About Section ======= -->
-        <section id="about" class="about">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>About</h2>
-                    <p>I recently completed my undergraduation in Electrical Engineering from Indian Institute Of
-                        Technology Mandi. I am a Technology enthusiast and have my hands dirty on various technologies,
-                        aiming at building some technologies and viable solution to improve the quality of human life.
-                    </p>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-4" data-aos="fade-right">
-                        <img src="assests/images/profile.jpg" class="img-fluid" alt="">
-                    </div>
-                    <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-                        <h3> Student</h3>
-                        <p class="font-italic">
-
-                        </p>
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <ul>
-                                    <li><i class="icofont-rounded-right"></i> <strong>College:</strong> IIT Mandi</li>
-                                    <li><i class="icofont-rounded-right"></i> <strong>Phone:</strong> +91 9053437219
-                                    </li>
-                                    <li><i class="icofont-rounded-right"></i> <strong>City:</strong> New Delhi</li>
-                                </ul>
-                            </div>
-                            <div class="col-lg-6">
-                                <ul>
-                                    <!-- <li><i class="icofont-rounded-right"></i> <strong>Age:</strong> 20</li> -->
-                                    <li><i class="icofont-rounded-right"></i> <strong>Degree:</strong> B-Tech</li>
-                                    <li><i class="icofont-rounded-right"></i> <strong>Email:</strong>
-                                        yadavankit.ay253@gmail.com</li>
-                                    <li><i class="icofont-rounded-right"></i> <strong>Birthday:</strong> 25 March 2001
-                                    </li>
-
-                                </ul>
-                            </div>
-                        </div>
-                        <p>
-                            I love to solve puzzles. Puzzles helps me in enhancing analytical skills and thinking out of
-                            the box. Beyond all other factors, puzzles helps me in problem solving. I have been doing
-                            coding since my 1st year of College. I have good command over C++ and Python. I also
-                            have good knowledge of SQL and DBMS.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-        <!-- End About Section -->
-
-
-        <!-- ======= Skills Section ======= -->
-        <section id="skills" class="skills section-bg">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Skills</h2>
-                    <p>I love solving problems using computations. I have a sound knowledge of Data
-                        Structures and Algorithms. I am also fluent in Web-Development and Machine learning.</p>
-                </div>
-
-                <div class="row skills-content">
-
-                    <div class="col-lg-6" data-aos="fade-up">
-
-                        <div class="progress">
-                            <span class="skill">Data Structures and Algorithms <i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-
-                        <div class="progress">
-                            <span class="skill">Data Science <i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress">
-                            <span class="skill">Front-End Development<i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-                        <div class="progress">
-                            <span class="skill">OOPs<i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress">
-                            <span class="skill">Machine Learning <i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-
-                        <div class="progress">
-                            <span class="skill">Back-End Development<i class="val"></i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-
-
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-        <!-- End Skills Section -->
-
-        <!-- ======= Projects Section ======= -->
-        <section id="portfolio" class="portfolio section-bg">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Projects</h2>
-                    <p>These are all the projects which I have done till date</p>
-                </div>
-
-                <div class="row" data-aos="fade-up">
-                    <div class="col-lg-12 d-flex justify-content-center">
-                        <ul id="portfolio-flters">
-                            <li data-filter="*" class="filter-active">All</li>
-                            <li data-filter=".filter-web">App</li>
-                            <li data-filter=".filter-mL">ML</li>
-                            <li data-filter=".filter-engineer">Engineering</li>
-                        </ul>
-                    </div>
-                </div>
-
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-mL">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/Data_Science.png" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/Data_Science.png" data-gall="portfolioGallery" class="venobox"
-                                    title="Machine Learning"><i class="bx bx-plus"></i></a>
-                                <a href="https://github.com/Ankit253/Machine-learning" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/Smart Drawer.jpeg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/Smart Drawer.jpeg" data-gall="portfolioGallery"
-                                    class="venobox" title="Smart Drawer"><i class="bx bx-plus"></i></a>
-                                <a href="https://github.com/Ankit253/" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-mL">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/Digit_Recognizer.jpg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/Digit_Recognizer.jpg" data-gall="portfolioGallery" class="venobox"
-                                    title="Digit Recognizer"><i class="bx bx-plus"></i></a>
-                                <a href="https://github.com/Ankit253/Digit_Recognizer" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/India-Must-Visit-Places.png" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/India-Must-Visit-Places.png" data-gall="portfolioGallery"
-                                    class="venobox" title="Covid-19 Live tracker"><i class="bx bx-plus"></i></a>
-                                <a href="https://github.com/Ankit253/India-Must-See-Places-" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/Covid.jpeg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/Covid.jpeg" data-gall="portfolioGallery"
-                                    class="venobox" title="Covid-19 Live tracker"><i class="bx bx-plus"></i></a>
-                                <a href="https://ankit253.github.io/COVID_19_Tracker/" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-engineer">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/reverse.jpg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/reverse.jpg" data-gall="portfolioGallery"
-                                    class="venobox" title="Gymnasium Electrocycle"><i class="bx bx-plus"></i></a>
-                                <a href="https://docs.google.com/presentation/d/1Wl8_E5GSjwCrAn84bwTL9l-q57ja5-Dj8-MsedlhVqQ/edit#slide=id.p1"
-                                    title="More Details"><i class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/sorting_visualizer.jpeg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/sorting_visualizer.jpeg" data-gall="portfolioGallery"
-                                    class="venobox" title="Sorting Visualizer"><i class="bx bx-plus"></i></a>
-                                <a href="https://ankit253.github.io/Sorting_algos_visualizer/" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-engineer">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/design_practicum.jpg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/design_practicum.jpg" data-gall="portfolioGallery"
-                                    class="venobox" title="Differential Pressure Based Waterless Toilets(DPWT)"><i
-                                        class="bx bx-plus"></i></a>
-                                <a href="https://docs.google.com/document/d/17Kv7L96AvNvFjaN38QdVKOzkUgMHhwC8Xxi0DuWJZiE/edit#heading=h.qpztywuvsqko"
-                                    title="More Details"><i class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/Django_blog.jpeg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/Django_blog.jpeg" data-gall="portfolioGallery"
-                                    class="venobox" title="Blog Application"><i class="bx bx-plus"></i></a>
-                                <a href="http://ankit253.pythonanywhere.com/" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-                    <div class="col-lg-4 col-md-6 portfolio-item filter-engineer">
-                        <div class="portfolio-wrap">
-                            <img src="assests/images/portfolio/autosep.jpg" class="img-fluid" alt="">
-                            <div class="portfolio-links">
-                                <a href="assests/images/portfolio/autosep.jpg" data-gall="portfolioGallery"
-                                    class="venobox" title="Automatic Delivery System"><i class="bx bx-plus"></i></a>
-                                <a href="https://github.com/Ankit253/Auto_sep" title="More Details"><i
-                                        class="bx bx-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-
-            </div>
-        </section><!-- End Portfolio Section -->
-
-        <!-- ======= Contact Section ======= -->
-        <section id="contact" class="contact">
-            <div class="container">
-
-                <div class="section-title">
-                    <h2>Contact</h2>
-                    <p>I am always a message away.</p>
-                </div>
-
-                <div class="row" data-aos="fade-in">
-
-                    <div class="col-lg-5 d-flex align-items-stretch">
-                        <div class="info">
-                            <div class="address">
-                                <i class="icofont-google-map"></i>
-                                <h4>Location:</h4>
-                                <p>New Delhi, India</p>
-                            </div>
-
-                            <div class="email">
-                                <i class="icofont-envelope"></i>
-                                <h4>Email:</h4>
-                                <p>yadavankit.ay253@gmail.com</p>
-                            </div>
-
-                            <div class="phone">
-                                <i class="icofont-phone"></i>
-                                <h4>Call:</h4>
-                                <p>+91 9053437219</p>
-                            </div>
-
-
-                        </div>
-
-                    </div>
-
-
-        </section><!-- End Contact Section -->
-
-    </main>
-
-    <!-- ======= Footer ======= -->
-    <footer id="footer">
-        <div class="container">
-            <div class="copyright">
-                &copy; Copyright <strong><span>Ankit Yadav</span></strong>
-            </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n">3<span>+</span></div><p>years building storage simulation at WD</p></div>
+        <div class="stat"><div class="n">8<span>+</span></div><p>invention disclosures filed</p></div>
+        <div class="stat"><div class="n">90<span>%</span></div><p>lower hardware-dependency cost for firmware teams</p></div>
+        <div class="stat"><div class="n">8<span> mo</span></div><p>to deliver a full NAND die model from scratch</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>01</b> / About</div>
+        <h2>Engineer by training, <em>builder by habit.</em></h2>
+      </div>
+      <div class="about-body indent reveal">
+        <div>
+          <p>I'm a <strong>Senior Software Engineer at WD (Western Digital)</strong> in Bengaluru, where I design and build software models of HDD and NAND storage SoCs. My work sits where firmware meets hardware: modelling registers, DMA paths, host interfaces and boot flows closely enough that real firmware runs on them unchanged.</p>
+          <p>I like taking a messy, ambiguous problem and turning it into a clean system that can be tested, measured and improved. I work in short loops: try it, learn from it, iterate fast.</p>
+          <p>Leading festival teams at <strong>IIT Mandi</strong> taught me how much more a group can build together than any one person can. I still care about that: mentoring, running workshops and helping the people around me grow.</p>
         </div>
-    </footer>
-    <!-- End  Footer -->
+        <div class="facts">
+          <div><span>Role</span><b>Senior Software Engineer</b></div>
+          <div><span>Company</span><b>WD (Western Digital)</b></div>
+          <div><span>Based in</span><b>Bengaluru, India</b></div>
+          <div><span>Education</span><b>B.Tech, Electrical Engg.<br>IIT Mandi · 2019–23</b></div>
+          <div><span>Focus</span><b>Firmware simulation,<br>storage &amp; embedded</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
-    <!-- Vendor JS Files -->
-    <script src="assests/vendor/jquery/jquery.min.js"></script>
-    <script src="assests/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assests/vendor/jquery.easing/jquery.easing.min.js"></script>
-    <script src="assests/vendor/php-email-form/validate.js"></script>
-    <script src="assests/vendor/waypoints/jquery.waypoints.min.js"></script>
-    <script src="assests/vendor/counterup/counterup.min.js"></script>
-    <script src="assests/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="assests/vendor/venobox/venobox.min.js"></script>
-    <script src="assests/vendor/owl.carousel/owl.carousel.min.js"></script>
-    <script src="assests/vendor/typed.js/typed.min.js"></script>
-    <script src="assests/vendor/aos/aos.js"></script>
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>02</b> / Experience</div>
+        <h2>Where I've worked <em>&amp; what I shipped.</em></h2>
+      </div>
 
-    <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
-    <!-- Template Main JS File -->
-    <script src="assests/js/main.js"></script>
+      <div class="timeline">
+        <article class="job reveal">
+          <div class="when">Aug 2025 — Present<br><span class="now">current</span></div>
+          <div>
+            <h3>Senior Software Engineer · <span class="org">WD</span></h3>
+            <div class="loc">Simulation Development · Bengaluru</div>
+            <ul>
+              <li>Own the design and development of complex features in a Renode-based HDD simulator, working with cross-functional teams to make it more accurate, reliable and widely adopted.</li>
+              <li>Lead firmware bring-up on the simulator and its release rollout to WD engineering teams worldwide, so firmware gets tested earlier with less dependence on physical drives and FPGA prototypes.</li>
+              <li>Scaling NAND software models to support multiple vendors, so the models stay upgradable as vendor specifications evolve.</li>
+              <li>Mentored and onboarded two engineers; contribute to design and code reviews across the team.</li>
+              <li>Ran GenAI adoption workshops and contributed to internal tool launches to speed up engineering workflows.</li>
+              <li>Filed further invention disclosures, taking my total at WD past eight.</li>
+            </ul>
+            <div class="chips"><span class="chip">Renode</span><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">C/C++</span><span class="chip">ARM Cortex-R</span><span class="chip">Robot Framework</span><span class="chip">Docker</span><span class="chip">Linux</span></div>
+          </div>
+        </article>
 
+        <article class="job reveal">
+          <div class="when">Oct 2023 — Jul 2025</div>
+          <div>
+            <h3>Software Engineer · <span class="org">WD</span></h3>
+            <div class="loc">Simulation Development · Bengaluru</div>
+            <ul>
+              <li>Designed and built software models that reproduce the behaviour of HDD and NAND storage SoCs, cutting hardware-dependency costs by about 90% and making firmware development faster and cheaper.</li>
+              <li>Owned the NAND die model end to end, from low-level design to validation, delivered in 8 months: SLC/TLC program, read and erase on single and multiple planes, set/get features, multi-die packages, bad blocks and power-loss behaviour.</li>
+              <li>Modelled SAS host-interface blocks (operation control, automatic response generation, output frame buffer, command list manager) along with the DMA data path.</li>
+              <li>Filed 5 invention disclosures covering firmware optimisation, hardware design and data-storage algorithms.</li>
+            </ul>
+            <div class="chips"><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">NAND Flash</span><span class="chip">SAS/SCSI</span><span class="chip">DMA</span><span class="chip">NUnit</span><span class="chip">Git</span></div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Jun 2023 — Sep 2023</div>
+          <div>
+            <h3>Founding Partner &amp; Technical Lead · <span class="org">Tecnod8.AI</span></h3>
+            <div class="loc">Himachal Pradesh, India</div>
+            <ul>
+              <li>Led product development for an early-stage stealth startup, architecting a metaverse platform with end-to-end UX planning.</li>
+              <li>Worked directly with the founders to ship a resource-efficient product on a tight deadline.</li>
+            </ul>
+            <div class="chips"><span class="chip">Product</span><span class="chip">Figma</span><span class="chip">UX</span><span class="chip">LLMs</span><span class="chip">JavaScript</span></div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Dec 2022 — Mar 2023</div>
+          <div>
+            <h3>Machine Learning Intern · <span class="org">HiLo Maritime Risk Management</span></h3>
+            <div class="loc">London, UK · Remote</div>
+            <ul>
+              <li>Built a Python Flask API backed by machine-learning models that automated work previously done by mariners, improving efficiency by 40%.</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Machine Learning</span></div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Jul 2022 — Dec 2022</div>
+          <div>
+            <h3>Teaching Assistant · <span class="org">IIT Mandi</span></h3>
+            <div class="loc">Data Science III (IC272)</div>
+            <ul>
+              <li>Taught data science and machine-learning concepts and algorithms through lab and doubt-clearing sessions.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="when">Jan 2022 — Jul 2022</div>
+          <div>
+            <h3>Firmware Development Intern · <span class="org">Western Digital</span></h3>
+            <div class="loc">Bengaluru</div>
+            <ul>
+              <li>Shipped C++ firmware features and expanded unit tests for HDD host and media-management components.</li>
+              <li>Built a Python coverage-analysis tool that finds untested functions and helps engineers prioritise missing tests across firmware modules.</li>
+            </ul>
+            <div class="chips"><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Unit Testing</span><span class="chip">HDD Firmware</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>03</b> / Skills</div>
+        <h2>The toolkit.</h2>
+      </div>
+      <div class="skills">
+        <div class="skill reveal">
+          <h3><i>01</i>Firmware &amp; Embedded</h3>
+          <p>Bring-up, boot flows and the low-level plumbing firmware relies on.</p>
+          <div class="chips"><span class="chip">Firmware bring-up</span><span class="chip">ARM Cortex-R</span><span class="chip">Boot flow (ROM · Booter · Loader)</span><span class="chip">MMIO</span><span class="chip">DMA</span><span class="chip">State machines</span><span class="chip">GDB</span><span class="chip">GHS MULTI</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i>02</i>Simulation &amp; Storage</h3>
+          <p>Functional hardware models accurate enough to run production firmware.</p>
+          <div class="chips"><span class="chip">Renode</span><span class="chip">Functional HW modelling</span><span class="chip">NAND Flash (SLC/TLC)</span><span class="chip">Multi-plane / multi-die</span><span class="chip">Bad-block &amp; power-loss</span><span class="chip">HDD</span><span class="chip">SAS/SCSI</span><span class="chip">Snapshot / checkpointing</span><span class="chip">Pre-silicon testing</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i>03</i>Languages &amp; Platforms</h3>
+          <p>Day-to-day languages, frameworks and environments.</p>
+          <div class="chips"><span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">C / C++</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Flask</span><span class="chip">ASP.NET Web API</span><span class="chip">Linux</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><i>04</i>Testing, Tooling &amp; Delivery</h3>
+          <p>Shipping reliably at team scale.</p>
+          <div class="chips"><span class="chip">NUnit</span><span class="chip">Robot Framework</span><span class="chip">CI/CD</span><span class="chip">Docker</span><span class="chip">Git / GitHub</span><span class="chip">Azure DevOps</span><span class="chip">Make</span><span class="chip">Agile / SAFe</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>04</b> / Projects</div>
+        <h2>Things I built <em>along the way.</em></h2>
+      </div>
+      <div class="projects">
+        <a class="project reveal" href="https://github.com/Ankit253/India-Must-See-Places-" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assests/images/portfolio/india-places.jpg" alt="India Must-See Places app screenshot" loading="lazy"></div>
+          <div class="body">
+            <h3>India Must-See Places <span class="arrow">&nearr;</span></h3>
+            <p>An interactive map of places worth visiting in India. Filter by name and tap a marker for photos and details, pulled from the Google Maps, Flickr and Wikipedia APIs.</p>
+            <div class="chips"><span class="chip">React</span><span class="chip">Google Maps API</span><span class="chip">REST APIs</span></div>
+          </div>
+        </a>
+        <a class="project reveal" href="https://github.com/Ankit253/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assests/images/portfolio/smart-drawer.jpg" alt="Smart Drawer prototype" loading="lazy"></div>
+          <div class="body">
+            <h3>Smart Drawer <span class="arrow">&nearr;</span></h3>
+            <p>A working prototype of a physical drawer linked to a mobile app through Firebase, built with Arduino, a camera module, NodeMCU and sensors to keep a live inventory.</p>
+            <div class="chips"><span class="chip">Arduino</span><span class="chip">NodeMCU</span><span class="chip">Firebase</span><span class="chip">Python</span></div>
+          </div>
+        </a>
+        <a class="project reveal" href="https://ankit253.github.io/Sorting_algos_visualizer/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assests/images/portfolio/sorting-visualizer.jpg" alt="Sorting Visualizer screenshot" loading="lazy"></div>
+          <div class="body">
+            <h3>Sorting Visualizer <span class="arrow">&nearr;</span></h3>
+            <p>A web app that animates how sorting algorithms work, with controls for algorithm, speed and array size.</p>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+          </div>
+        </a>
+        <a class="project reveal" href="https://ankit253.github.io/COVID_19_Tracker/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assests/images/portfolio/covid-tracker.jpg" alt="COVID-19 Tracker screenshot" loading="lazy"></div>
+          <div class="body">
+            <h3>COVID-19 Live Tracker <span class="arrow">&nearr;</span></h3>
+            <p>A live dashboard of COVID-19 case data, built during the pandemic to follow the numbers in one place.</p>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">Public APIs</span></div>
+          </div>
+        </a>
+      </div>
+      <p class="more reveal">More experiments in ML, Django and robotics on <a href="https://github.com/Ankit253" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP & EDUCATION -->
+  <section id="leadership">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>05</b> / Beyond work</div>
+        <h2>Leadership <em>&amp; education.</em></h2>
+      </div>
+      <div class="two">
+        <div class="panel reveal">
+          <h3>Leadership &amp; achievements</h3>
+          <div class="item"><b>Convener, Exodia '23 · IIT Mandi</b><span>Led a team of 160 volunteers to run the cultural fest, with 6,000+ footfall.</span></div>
+          <div class="item"><b>Convener, Rann-Neeti '22 · IIT Mandi</b><span>Organised the Himalayas' largest sports fest: 1,200+ participants from 26 colleges.</span></div>
+          <div class="item"><b>Winner, ROBONOX '20 · Robotronics Club</b><span>First place out of 200 participants.</span></div>
+          <div class="item"><b>Academic Mentor · GOAL</b><span>Free education and digital literacy for tribal youth across India.</span></div>
+        </div>
+        <div class="panel reveal">
+          <h3>Education</h3>
+          <div class="edu-school">Indian Institute of Technology, Mandi</div>
+          <p class="edu-meta">B.Tech, Electrical Engineering · 2019–2023</p>
+          <div class="item" style="margin-top:18px"><b>Relevant coursework</b><span>Data Structures &amp; Algorithms, Data Science I–III, Computer Architecture, Database Systems, Distributed Processes, Control Systems, Digital Electronics.</span></div>
+          <div class="item"><b>Teaching Assistant</b><span>Data Science III (IC272).</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-num reveal" style="margin-bottom:18px"><b>06</b> / Contact</div>
+      <h2 class="reveal">Let's build something <em>worth shipping.</em></h2>
+      <div class="contact-grid">
+        <a class="c-card reveal" href="mailto:yadavankit.ay253@gmail.com"><small>Email</small><span>yadavankit.ay253@gmail.com</span></a>
+        <a class="c-card reveal" href="tel:+919053437219"><small>Phone</small><span>+91 90534 37219</span></a>
+        <a class="c-card reveal" href="https://www.linkedin.com/in/ankityadav253/" target="_blank" rel="noopener"><small>LinkedIn</small><span>in/ankityadav253</span></a>
+        <a class="c-card reveal" href="https://github.com/Ankit253" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/Ankit253</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Ankit Yadav</span>
+    <span class="mono">Bengaluru, India</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var header=document.querySelector('header');
+    var btn=document.querySelector('.menu-btn');
+    var menu=document.querySelector('.nav ul');
+    document.getElementById('yr').textContent=new Date().getFullYear();
+
+    window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
+
+    btn.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);
+    });
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');btn.setAttribute('aria-expanded',false)})});
+
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+      var links={};menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+      var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove('active')});if(links[e.target.id])links[e.target.id].classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
+      document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+    }else{
+      document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+    }
+  })();
+</script>
 </body>
-
 </html>

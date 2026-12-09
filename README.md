@@ -1,6 +1,5 @@
-# Personal/Portfolio Website
-[Link](https://ankit253.github.io/)
-<br/>
-It is a fully responsive Bootstrap Portfolio Website.
-<br/>
- It's built using the latest version of Bootstrap, HTML5, CSS3, jQuery and SASS. All files and code are well organized and well documented.
+# Ankit Yadav · Portfolio
+
+Personal website: [ankit253.github.io](https://ankit253.github.io/)
+
+A single-page, responsive portfolio built with plain HTML, CSS and JavaScript. No build step: open `index.html` or serve the folder.
