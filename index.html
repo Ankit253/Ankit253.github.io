@@ -134,6 +134,25 @@
     .more{margin-top:28px;color:var(--muted);font-size:15px}
     .more a{color:var(--accent);border-bottom:1px solid rgba(242,181,68,.4)}
 
+    /* leadership */
+    .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .lead-card{position:relative;background:linear-gradient(160deg,#1c2027,#15181d);border:1px solid var(--line);border-radius:20px;padding:32px;overflow:hidden}
+    .lead-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.12),transparent 70%)}
+    .lead-card .role{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+    .lead-card h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin-top:10px}
+    .lead-card .sub{color:var(--muted);font-size:15px;margin-top:4px}
+    .lead-card p{color:var(--muted);margin-top:16px}
+    .lead-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+    .lead-stats div{font-size:13px;color:var(--dim)}
+    .lead-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;color:var(--text);line-height:1.1}
+    .growth{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .growth div{padding:22px 24px;border-right:1px solid var(--line);background:var(--bg-2)}
+    .growth div:last-child{border-right:0}
+    .growth small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .growth ul{list-style:none}
+    .growth li{font-size:14px;color:var(--muted);padding:6px 0}
+    .growth li b{color:var(--text);font-weight:500}
+
     /* leadership + education */
     .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
     .panel{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:30px}
@@ -169,7 +188,10 @@
       .stats{grid-template-columns:repeat(2,1fr)}
       .sec-head,.job{grid-template-columns:1fr;gap:10px}
       .indent{margin-left:0}
-      .about-body,.two{grid-template-columns:1fr}
+      .about-body,.two,.lead-grid{grid-template-columns:1fr}
+      .growth{grid-template-columns:1fr}
+      .growth div{border-right:0;border-bottom:1px solid var(--line)}
+      .growth div:last-child{border-bottom:0}
       .contact-grid{grid-template-columns:repeat(2,1fr)}
       .contact-grid .c-card:first-child{grid-column:1/-1}
     }
@@ -197,6 +219,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -353,11 +376,72 @@
     </div>
   </section>
 
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>03</b> / Leadership</div>
+        <h2>From volunteer <em>to convener.</em></h2>
+      </div>
+      <p class="indent reveal" style="color:var(--muted);font-size:18px;max-width:760px;margin-bottom:48px">I joined IIT Mandi's two flagship fests as a first-year volunteer in 2019. Three years later I was leading both of them, owning the budget, the teams and the outcome.</p>
+
+      <div class="lead-grid">
+        <article class="lead-card reveal">
+          <div class="role">Convener · Dec 2022 – May 2023</div>
+          <h3>Exodia '23</h3>
+          <div class="sub">IIT Mandi's cultural and literary festival, among the biggest in North India</div>
+          <p>Planned and organised the festival end to end, leading a volunteer team of 160.</p>
+          <div class="lead-stats">
+            <div><b>160</b>volunteers led</div>
+            <div><b>6,000+</b>footfall</div>
+          </div>
+        </article>
+        <article class="lead-card reveal">
+          <div class="role">Convener · Jul 2022 – Nov 2022</div>
+          <h3>Rann-Neeti '22</h3>
+          <div class="sub">7th edition of IIT Mandi's inter-college sports festival, the largest sporting event in the Himalayas</div>
+          <p>Managed the festival's finances, supervised 10 teams of 150+ volunteers and worked closely with the IIT Mandi administration to run it.</p>
+          <div class="lead-stats">
+            <div><b>1,200+</b>athletes</div>
+            <div><b>26</b>colleges</div>
+            <div><b>10</b>teams supervised</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="growth reveal">
+        <div>
+          <small>Where it started · 2019–20</small>
+          <ul>
+            <li><b>Hospitality &amp; Security</b>, Rann-Neeti '19</li>
+            <li><b>Publicity Team</b>, Exodia (2019–20)</li>
+          </ul>
+        </div>
+        <div>
+          <small>Along the way · 2020–22</small>
+          <ul>
+            <li><b>Head of Planning &amp; Management</b>, AstraX '21</li>
+            <li><b>Event Coordinator</b>, AstraX '21 (Shooting Stars)</li>
+            <li><b>Core Team</b>, Robotronics Club</li>
+            <li><b>Social Media Manager</b>, Hiking &amp; Trekking Club</li>
+          </ul>
+        </div>
+        <div>
+          <small>Giving back</small>
+          <ul>
+            <li><b>Mentor</b>, Xpecto '23 (IIT Mandi tech fest)</li>
+            <li><b>Education Mentor</b>, GOAL: teaching English, science and technology to tribal youth (Ministry of Tribal Affairs &amp; Facebook)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num"><b>03</b> / Skills</div>
+        <div class="sec-num"><b>04</b> / Skills</div>
         <h2>The toolkit.</h2>
       </div>
       <div class="skills">
@@ -389,7 +473,7 @@
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num"><b>04</b> / Projects</div>
+        <div class="sec-num"><b>05</b> / Projects</div>
         <h2>Things I built <em>along the way.</em></h2>
       </div>
       <div class="projects">
@@ -431,20 +515,18 @@
   </section>
 
   <!-- LEADERSHIP & EDUCATION -->
-  <section id="leadership">
+  <section id="education">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-num"><b>05</b> / Beyond work</div>
-        <h2>Leadership <em>&amp; education.</em></h2>
+        <div class="sec-num"><b>06</b> / Education</div>
+        <h2>Education <em>&amp; achievements.</em></h2>
       </div>
       <div class="two">
         <div class="panel reveal">
-          <h3>Leadership &amp; achievements</h3>
-          <div class="item"><b>Convener, Exodia '23 · IIT Mandi</b><span>Led 160 volunteers to plan and run the annual cultural festival end to end, with 6,000+ footfall.</span></div>
-          <div class="item"><b>Convener, Rann-Neeti '22 · IIT Mandi</b><span>Led planning and execution of the annual sports fest, hosting 1,200+ athletes from 26 colleges.</span></div>
+          <h3>Achievements</h3>
           <div class="item"><b>JEE Advanced 2019</b><span>All India Rank 2833.</span></div>
           <div class="item"><b>Winner, Robonox '20 · IIT Mandi</b><span>Automated parcel-sorting prototype; first out of 200 participants.</span></div>
-          <div class="item"><b>Academic Mentor · GOAL</b><span>Free education and digital literacy for tribal youth across India.</span></div>
+          <div class="item"><b>8+ invention disclosures · WD</b><span>Storage firmware pipelines, data compression and HDD actuator design.</span></div>
         </div>
         <div class="panel reveal">
           <h3>Education</h3>
@@ -460,7 +542,7 @@
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="sec-num reveal" style="margin-bottom:18px"><b>06</b> / Contact</div>
+      <div class="sec-num reveal" style="margin-bottom:18px"><b>07</b> / Contact</div>
       <h2 class="reveal">Let's build something <em>worth shipping.</em></h2>
       <div class="contact-grid">
         <a class="c-card reveal" href="mailto:yadavankit.ay253@gmail.com"><small>Email</small><span>yadavankit.ay253@gmail.com</span></a>
